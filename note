@@ -1,0 +1,7 @@
+http://localhost/GGMap/test/test_index.php       → Main Hub ⭐
+http://localhost/GGMap/test/test_unit.php        → Unit Tests
+http://localhost/GGMap/test/test_integration.php → Integration Tests
+http://localhost/GGMap/test/test_system.php      → System Tests
+http://localhost/GGMap/test/test_ua.php          → UAT
+http://localhost/GGMap/test/test_summary.php     → Dashboard
+http://localhost/GGMap/test/test_results_log.php → Results

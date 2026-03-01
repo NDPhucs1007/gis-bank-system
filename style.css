@@ -1,0 +1,437 @@
+/* CSS CƠ BẢN */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            background-color: #e9ecef;
+        }
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1004;
+            padding: 15px;
+            border-radius: 6px;
+            color: white;
+            opacity: 0.95;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: opacity 0.5s ease-out;
+            font-weight: bold;
+        }
+        .alert-success { background-color: #28a745; }
+        .alert-danger { background-color: #dc3545; }
+        .alert .close {
+            margin-left: 15px; color: white; font-weight: bold; float: right;
+            font-size: 22px; line-height: 20px; cursor: pointer; transition: 0.3s;
+            border: none; background: none;
+        }
+        .sidebar {
+            width: 0; transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background-color: #2f3e4e; color: #ecf0f1; display: flex;
+            flex-direction: column; padding-top: 0; box-shadow: 4px 0 10px rgba(0, 0, 0, 0.3);
+            position: fixed; top: 0; left: 0; height: 100%; z-index: 1002;
+            overflow-y: hidden;
+        }
+        .sidebar.open { width: 300px; }
+        .sidebar-header {
+            padding: 20px; display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 1px solid #4a5a6a;
+            background-color: #24303d;
+            flex-shrink: 0;
+        }
+        .sidebar-header h2 { font-size: 22px; margin: 0; color: #5d9cec; font-weight: 600; }
+        .sidebar-list { list-style: none; padding: 0; margin: 0; flex-grow: 1; overflow-y: auto; }
+        .sidebar-list li {
+            padding: 12px 20px; cursor: pointer; border-bottom: 1px solid #3e4a57;
+            transition: background-color 0.3s, color 0.3s; display: flex; align-items: center;
+        }
+        .sidebar-list li:hover { background-color: #3b5065; color: #ffffff; }
+        .sidebar-list li i { margin-right: 10px; font-size: 1.1em; color: #5d9cec; }
+        .open-btn {
+            position: fixed; top: 15px; left: 15px; font-size: 24px; cursor: pointer;
+            color: #343a40; z-index: 1001; background: white; padding: 8px 12px;
+            border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: left 0.4s;
+        }
+        .close-btn { font-size: 30px; cursor: pointer; color: #ecf0f1; opacity: 0.7; transition: opacity 0.3s; }
+        .close-btn:hover { opacity: 1; }
+        .list-header {
+            font-weight: 600 !important; color: #bbdefb !important;
+            background-color: #3e4a57; padding: 10px 20px !important;
+            cursor: default !important; border-bottom: 1px solid #4a5a6a !important;
+        }
+        .list-header i { color: #bbdefb !important; }
+        .sidebar-submenu {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out;
+            background-color: #3e4a57; list-style: none; padding: 0; margin: 0;
+            border-top: none;
+        }
+        .sidebar-submenu li {
+            padding: 8px 20px 8px 40px !important; font-size: 0.9em;
+            border-bottom: 1px solid #4a5a6a !important; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis; color: #d1d8e0;
+        }
+        .sidebar-submenu li:hover { background-color: #4a5a6a; }
+        .sidebar-submenu li i { color: #d1d8e0; }
+        .control-group {
+            padding: 15px 20px; border-top: 1px solid #4a5a6a; margin-top: auto;
+            background-color: #24303d;
+            flex-shrink: 0;
+        }
+        .control-group div { font-weight: 600; color: #5d9cec; margin-bottom: 10px; }
+        .control-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 0; cursor: pointer; font-size: 1em; color: #d1d8e0;
+            transition: color 0.3s;
+        }
+        .control-item:hover { color: #ffffff; }
+        .eye-icon {
+            font-size: 1.2em; color: #79f29d; transition: color 0.3s, opacity 0.3s;
+        }
+        .hidden-icon { color: #a8aeb4; opacity: 0.5; }
+        .sidebar-list li.logout-item {
+             border-top: 1px solid #4a5a6a; margin-top: 10px; color: #ff7675;
+        }
+        .sidebar-list li.logout-item:hover { background-color: #dc3545; color: white; }
+        .sidebar-list li.logout-item i { color: #ff7675; }
+        .sidebar-list li.logout-item:hover i { color: white; }
+
+        .input-panel {
+            position: fixed; top: 0; right: -400px; width: 380px; height: 100%;
+            background-color: #fefefe; box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+            z-index: 1003; transition: right 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 20px; box-sizing: border-box; display: flex;
+            flex-direction: column; overflow-y: auto;
+        }
+        .input-panel.open { right: 0; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .panel-header h2 { color: #1a73e8; font-size: 1.5em; margin: 0; }
+        .close-panel-btn { font-size: 30px; cursor: pointer; color: #333; opacity: 0.7; transition: opacity 0.3s; }
+        .close-panel-btn:hover { opacity: 1; }
+        .input-panel label { display: block; margin-top: 10px; margin-bottom: 5px; font-weight: 600; color: #333; font-size: 0.95em; }
+        .input-panel input[type="text"], .input-panel input[type="file"], .input-panel select {
+            width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;
+            box-sizing: border-box; font-size: 0.95em;
+        }
+        .input-panel button[type="submit"] {
+            margin-top: 20px; padding: 10px; background-color: #1a73e8;
+            color: white; border: none; border-radius: 4px; cursor: pointer;
+            font-weight: 600; transition: background-color 0.3s;
+        }
+        .input-panel button[type="submit"]:hover { background-color: #1558b3; }
+
+        .info-panel {
+            position: fixed; top: 0; right: -400px; width: 380px; height: 100%;
+            background-color: #ffffff; box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+            z-index: 1003; transition: right 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 0; box-sizing: border-box; display: flex;
+            flex-direction: column; overflow-y: hidden;
+        }
+        .info-panel.open {
+            right: 0;
+        }
+        .info-panel-header {
+            padding: 15px 20px; background-color: #002f61ff; color: white;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-shrink: 0;
+
+        }
+        .info-panel-header h3 { margin: 0; font-size: 1.3em; font-weight: 600; }
+        .close-info-btn { font-size: 30px; cursor: pointer; color: white; opacity: 0.9; }
+        .close-info-btn:hover { opacity: 1; }
+        .info-content {
+            padding: 20px; overflow-y: auto; flex-grow: 1;
+        }
+        .info-content img {
+            max-width: 100%; height: auto; border-radius: 6px; margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .info-content p {
+            margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #eee;
+            font-size: 0.95em; color: #333;
+        }
+        .info-content p strong { color: #007bff; font-weight: 600; margin-right: 5px; }
+        .info-content .admin-actions {
+            margin-top: 20px; padding-top: 15px; border-top: 1px solid #ddd;
+            display: flex; justify-content: space-between;
+        }
+        .admin-actions button {
+            padding: 8px 15px; border-radius: 4px; font-weight: 600; cursor: pointer;
+            border: none; transition: background-color 0.3s;
+        }
+        .edit-btn { background-color: #ffc107; color: #333; }
+        .delete-btn { background-color: #dc3545; color: white; }
+
+        #mapid {
+            flex-grow: 1;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+        }
+        #searchContainer {
+            position: absolute; top: 10px; left: 22%; transform: translateX(-50%);
+            z-index: 1000; width: 400px; box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #searchBox {
+            padding: 10px 15px; border-radius: 6px; border: 1px solid #ccc;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15); width: 200%; box-sizing: border-box;
+            height: 60px;
+            font-size: 20px; outline: none; transition: border-color 0.3s;
+        }
+        #searchBox:focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2); }
+        #searchResults {
+            position: absolute; top: 100%; left: 0; width: 200%; background: white;
+            border: 1px solid #ccc; border-top: none; border-radius: 0 0 6px 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15); max-height: 300px; overflow-y: auto;
+            display: none;
+            font-size: 20px;
+        }
+        .search-item {
+            padding: 10px 15px; cursor: pointer; border-bottom: 1px solid #eee;
+            transition: background-color 0.2s; font-size: 0.95em; display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .search-item:last-child { border-bottom: none; }
+        .search-item:hover { background-color: #f1f3f4; }
+        .search-item .item-type {
+            font-size: 0.8em; color: #6c757d; background-color: #e9ecef;
+            padding: 2px 6px; border-radius: 3px;
+        }
+        #location-tools {
+            position: absolute; top: 10px; right: 10px; z-index: 1000;
+            padding: 10px; background-color: white; border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 150px;
+            height:70px;
+            font-size: 12px;
+        }
+        #locateButton {
+            padding: 8px 15px; background-color: #007bff; color: white;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+            transition: background-color 0.3s;
+            font-size: 15px;
+        }
+        #locateButton:hover {
+            background-color: #0056b3;
+        }
+        #locateStatus {
+            margin-top: 5px; font-size: 0.85em; color: #6c757d;
+            min-height: 18px;
+        }
+        .search-result-item a {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .search-result-item a:hover {
+            background-color: #f1f3f4;
+        }
+        .distance {
+            color: #007bff;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        .leaflet-routing-container {
+            padding: 0;
+            max-height: 100vh;
+            overflow-y: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            width: 300px;
+        }
+        .leaflet-routing-container.leaflet-bar {
+            background: white;
+        }
+        .leaflet-control-zoom a {
+            font-size: 24px !important; 
+            line-height: 50px !important; 
+            color: #007bff; 
+        }
+        .leaflet-control-zoom a.leaflet-control-zoom-in,
+        .leaflet-control-zoom a.leaflet-control-zoom-out {
+            width: 50px !important; 
+            height: 50px !important; 
+        }
+        .leaflet-top.leaflet-left {
+            top: initial; 
+            left: initial;
+            top: 100px !important;     
+            right: 10px !important;  
+        }
+        .leaflet-right {
+            right: 10px !important;
+        }
+
+        /* ========================================================== */
+/* CSS CHO BOTTOM PANEL (DANH SÁCH) */
+/* ========================================================== */
+
+.bottom-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0; /* Chiều cao ban đầu */
+    max-height: 90vh;
+    background-color: white;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000; 
+    transition: height 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Quan trọng để nội dung không tràn ra ngoài khi panel đóng */
+}
+
+/* Trạng thái thu gọn (Collapsed State - Chỉ hiển thị header) */
+.bottom-panel.collapsed {
+    height: 50px; /* Chiều cao của header */
+}
+
+/* Trạng thái mở rộng (Expanded State - Chiều cao mặc định 40vh) */
+.bottom-panel:not(.collapsed) {
+    height: 40vh; /* Chiều cao mặc định khi mở */
+}
+
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0; /* Không cho header co lại */
+}
+
+.panel-header .toggle-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.panel-header .close-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.panel-content {
+    flex-grow: 1; /* Cho phép nội dung lấp đầy phần còn lại */
+    overflow-y: auto; /* Cuộn chỉ phần nội dung */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 10px; /* Khoảng cách cuối */
+}
+
+/* CSS cho Tab Menu (Có thể tái sử dụng từ code trước, nhưng cần đảm bảo không bị xung đột) */
+.tab-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 15px 5px 15px;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0; /* Không cho tab container co lại */
+}
+
+.tab-button {
+    background-color: #f1f1f1;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    transition: 0.3s;
+    font-size: 14px;
+    flex-grow: 1;
+    margin: 0 5px;
+    border-radius: 4px;
+}
+
+.tab-button.active {
+    background-color: #007bff;
+    color: white;
+}
+
+.tab-content {
+    padding: 10px 15px 0 15px;
+    overflow-y: auto; /* Cho phép cuộn riêng từng tab content */
+}
+
+.data-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.data-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.data-item:hover {
+    background-color: #f8f9fa;
+}
+
+.data-item strong {
+    color: #343a40;
+    font-weight: 600;
+    display: block;
+}
+
+.data-item .address {
+    font-size: 0.85em;
+    color: #6c757d;
+    margin-top: 2px;
+}
+/* ========================================================== */
+/* CSS CHO NÚT MỞ BOTTOM PANEL */
+/* ========================================================== */
+.fab-open-panel {
+    position: fixed;
+    bottom: 20px; /* Vị trí phía trên Bottom Panel */
+    right: 20px;
+    z-index: 1001; /* Phải cao hơn Map, nhưng thấp hơn Bottom Panel (1000) */
+    
+    /* Thiết kế nút */
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.fab-open-panel:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+#resetFilterBtn {
+    position: absolute; /* Lỗi lớn nhất */
+    top: 100px; 
+    left: 50%;
+    transform: translateX(-50%);
+    /* ... các thuộc tính khác ... */
+    display: none; /* Mặc định ẩn */
+}
